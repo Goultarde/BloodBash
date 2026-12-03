@@ -15316,7 +15316,8 @@ def main():
             f"fp={(cache_info.get('fingerprint') or '')[:16]}[/blue]"
         )
 
-    print_collection_health(G)
+    if not (args.from_user and not args.all):
+        print_collection_health(G)
 
     if args.list_domains:
         print_list_domains(G)
